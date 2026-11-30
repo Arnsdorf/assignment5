@@ -5,6 +5,7 @@ interface KnownForEntry {
   overview: string
 }
 
+// I know the assignment seems to mainly talk about the use of only movies, but for the sake of learning I made sure to also include tv showes.
 export type KnownForTitle = KnownForEntry & (
   | { media_type: 'movie'; title: string; release_date: string }
   | { media_type: 'tv'; name: string; first_air_date: string }
