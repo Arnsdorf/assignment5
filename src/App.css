@@ -1,45 +1,106 @@
 ﻿.person-browser {
-  padding: 1.5rem;
+  width: min(100%, 52rem);
+  box-sizing: border-box;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
 }
 
 .person-browser h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2rem, 5vw, 3rem);
   line-height: 1.1;
 }
 
 .person-navigation {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .person-navigation button {
+  border: 1px solid var(--accent-border);
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.8rem;
   font: inherit;
-  padding: 0.25rem 0.75rem;
+  color: var(--text-h);
+  background: var(--accent-bg);
+  cursor: pointer;
+}
+
+.person-navigation button:disabled {
+  border-color: var(--border);
+  background: var(--bg);
+  opacity: 0.65;
+  cursor: default;
+}
+
+.person-navigation button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.person-card {
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.person-card h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.person-card h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1rem;
+  color: var(--text-h);
 }
 
 .known-for {
+  display: grid;
+  gap: 0.75rem;
   list-style: none;
-  max-width: 42rem;
-  margin: 0 auto 2rem;
+  margin: 0;
   padding: 0;
+
 }
 
-.known-for h3 {
-  margin-bottom: 0.25rem;
+.known-for li {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--social-bg);
+}
+
+.known-for strong {
+  color: var(--text-h);
+}
+
+.known-for p {
+  margin-top: 0.25rem;
 }
 
 .profile-images {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 6rem), 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.profile-images:empty {
+  display: none;
 }
 
 .profile-images img {
-  width: 185px;
-  max-width: 100%;
-  height: auto;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 0.5rem;
 }
